@@ -23,7 +23,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-openvpn container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-openvpn; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-openvpn -v "${PWD}:/usr/src:Z" docker.io/library/node:26.13.1-slim
+    buildah from --name nodebuilder-openvpn -v "${PWD}:/usr/src:Z" docker.io/library/node:26.14.0-slim
     buildah run nodebuilder-openvpn sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
